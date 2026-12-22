@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SG SHOP | Your Everyday Market</title>
+<style>
+:root{--ink:#11140f;--green:#183c2b;--gold:#d9b76c;--cream:#f7f5ef;--white:#fff;--muted:#6e756e;--line:#e5e2d9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+.topbar{background:var(--green);color:#fff;text-align:center;padding:9px 15px;font-size:13px;letter-spacing:.4px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.nav{max-width:1200px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-size:26px;font-weight:900;letter-spacing:2px;color:var(--green)}
+.brand span{color:var(--gold)}
+.navlinks{display:flex;gap:24px;font-size:14px;font-weight:700}
+.navlinks a:hover{color:var(--green)}
+.cartbtn{background:var(--green);color:#fff;border:0;border-radius:25px;padding:11px 17px;cursor:pointer;font-weight:700}
+.hero{max-width:1200px;margin:26px auto;padding:0 22px}
+.hero-panel{min-height:330px;border-radius:22px;overflow:hidden;background:linear-gradient(110deg,#183c2b 0%,#183c2b 53%,#2d573e 100%);color:white;display:flex;align-items:center;padding:50px;position:relative}
+.hero-panel:after{content:"SG";font-weight:900;font-size:260px;color:#ffffff0d;position:absolute;right:30px;bottom:-45px;letter-spacing:-15px}
+.hero-copy{max-width:570px;position:relative;z-index:1}
+.eyebrow{color:var(--gold);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(36px,5vw,58px);line-height:1.05;margin:15px 0}
+.hero p{color:#e0e8df;line-height:1.7;max-width:490px}
+.primary{display:inline-block;margin-top:25px;background:var(--gold);color:#171b14;padding:14px 22px;border-radius:7px;font-weight:800;border:0;cursor:pointer}
+.primary:hover{filter:brightness(1.06)}
+.features{max-width:1200px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feature{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;gap:12px;align-items:center}
+.feature b{display:block;font-size:14px}.feature small{color:var(--muted);display:block;margin-top:5px}
+main{max-width:1200px;margin:0 auto;padding:55px 22px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:25px}
+.sectionhead h2{font-size:30px;color:var(--green)}
+.sectionhead p{color:var(--muted);margin-top:7px;font-size:14px}
+.tools{display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.tools input,.tools select{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.tools input{flex:1;min-width:200px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px;display:flex;flex-direction:column;min-height:230px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 25px #0000000d}
+.product-icon{height:85px;display:grid;place-items:center;font-size:48px;background:#f4f4ed;border-radius:9px;margin-bottom:14px}
+.tag{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#6a806c;font-weight:800}
+.card h3{font-size:16px;margin:7px 0}
+.card .desc{color:var(--muted);font-size:12px}
+.cardbottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:16px;gap:8px}
+.price{font-weight:900;color:var(--green)}
+.add{border:0;background:var(--green);color:white;border-radius:7px;padding:10px 12px;font-weight:700;cursor:pointer}
+.add:hover{background:#24583c}
+.empty{padding:35px;text-align:center;color:var(--muted);grid-column:1/-1}
+.cart-section{background:#fff;border:1px solid var(--line);border-radius:15px;padding:25px}
+.cartrow{display:grid;grid-template-columns:1fr auto auto;gap:15px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button,.remove{border:1px solid var(--line);background:#f8f8f4;border-radius:5px;padding:5px 9px;cursor:pointer}
+.cart-total{display:flex;justify-content:space-between;font-size:22px;font-weight:900;padding:22px 0;color:var(--green)}
+.orderform{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.orderform input,.orderform textarea{padding:13px;border:1px solid var(--line);border-radius:7px;width:100%}
+.orderform textarea{grid-column:1/-1;min-height:75px;resize:vertical}
+.whatsapp{background:#167344;color:#fff;border:0;padding:14px 20px;border-radius:7px;font-weight:800;cursor:pointer;width:100%;margin-top:15px}
+.note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px}
+.payment{margin-top:25px;background:#f3f0e7;border-radius:10px;padding:18px;line-height:1.8}
+footer{background:#111b14;color:#fff;padding:35px 22px}
+.footerinner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{color:#c9d1c8;font-size:13px;margin-top:8px}
+@media(max-width:900px){.products{grid-template-columns:repeat(3,1fr)}.hero-panel{padding:35px}.features{grid-template-columns:1fr}}
+@media(max-width:620px){.nav{flex-wrap:wrap}.navlinks{order:3;width:100%;justify-content:center;gap:16px}.brand{font-size:22px}.hero-panel{min-height:290px;padding:27px}.products{grid-template-columns:repeat(2,1fr)}main{padding:38px 16px}.hero,.features{padding-left:16px;padding-right:16px}.sectionhead{align-items:start;flex-direction:column}.cartrow{grid-template-columns:1fr auto}.cartrow .qty{grid-column:1}.cartrow .remove{grid-column:2;grid-row:1}.orderform{grid-template-columns:1fr}.orderform textarea{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="topbar">SG SHOP · Your neighbourhood shop for everyday essentials</div>
+<header>
+  <div class="nav">
+    <a class="brand" href="#home">SG <span>SHOP.</span></a>
+    <nav class="navlinks"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#order">Order</a></nav>
+    <a class="cartbtn" href="#order">🛒 Basket <span id="basketCount">0</span></a>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-panel">
+    <div class="hero-copy">
+      <div class="eyebrow">Your local shop · Everyday value</div>
+      <h1>Everyday essentials.<br>Made easy.</h1>
+      <p>Shop your daily favourites at SG SHOP. Browse the products, build your basket, and send your order directly to us on WhatsApp.</p>
+      <a class="primary" href="#shop">SHOP PRODUCTS →</a>
+    </div>
+  </div>
+</section>
+
+<div class="features">
+  <div class="feature"><span>🧺</span><div><b>Daily essentials</b><small>Things you need every day</small></div></div>
+  <div class="feature"><span>💰</span><div><b>Clear prices</b><small>Prices shown in Kenyan shillings</small></div></div>
+  <div class="feature"><span>📱</span><div><b>Easy ordering</b><small>Send your basket on WhatsApp</small></div></div>
+</div>
+
+<main>
+  <section id="shop">
+    <div class="sectionhead">
+      <div><h2>Shop our products</h2><p>Choose your items and add them to your basket.</p></div>
+    </div>
+    <div class="tools">
+      <input id="search" type="search" placeholder="Search products..." aria-label="Search products">
+      <select id="category" aria-label="Filter by category">
+        <option value="All">All categories</option><option>Food</option><option>Drinks</option><option>Household</option><option>Personal care</option><option>Snacks</option>
+      </select>
+    </div>
+    <div class="products" id="products"></div>
+  </section>
+
+  <section id="order">
+    <div class="sectionhead"><div><h2>Your basket</h2><p>Review your items and send your order to SG SHOP.</p></div></div>
+    <div class="cart-section">
+      <div id="cartItems">Your basket is empty. Add products above to get started.</div>
+      <div class="cart-total"><span>Total</span><span id="total">KSh 0</span></div>
+      <div class="orderform">
+        <input id="customerName" placeholder="Your name" autocomplete="name">
+        <input id="customerPhone" placeholder="Your phone number" autocomplete="tel">
+        <textarea id="customerNote" placeholder="Order notes (optional): delivery/pickup, location, etc."></textarea>
+      </div>
+      <button class="whatsapp" onclick="sendWhatsApp()">SEND ORDER ON WHATSAPP</button>
+      <p class="note">This demo sends your order details to WhatsApp. It does not take online payment or confirm delivery automatically.</p>
+      <div class="payment"><b>💳 M-Pesa payment</b><br>Ask SG SHOP for the correct Paybill or Till number before paying.<br><small>Replace this section with your real shop payment details when ready.</small></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footerinner">
+    <div><a class="brand" href="#home" style="color:#fff">SG <span>SHOP.</span></a><p>Your neighbourhood shop for everyday essentials.</p></div>
+    <div><b>Shop with ease</b><p>Browse · Add to basket · Order on WhatsApp</p><p>© 2026 SG SHOP. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<script>
+/* EDIT THESE SAMPLE PRODUCTS AND PRICES TO MATCH YOUR KIOSK INVENTORY */
+const products = [
+  {id:1,name:"Sugar 1 kg",price:180,category:"Food",icon:"🍚",desc:"Everyday kitchen essential"},
+  {id:2,name:"Maize Flour 2 kg",price:160,category:"Food",icon:"🌽",desc:"For your daily meals"},
+  {id:3,name:"Cooking Oil 1 L",price:320,category:"Food",icon:"🫗",desc:"Cooking cupboard staple"},
+  {id:4,name:"Fresh Milk 500 ml",price:65,category:"Drinks",icon:"🥛",desc:"Keep chilled"},
+  {id:5,name:"Bread",price:70,category:"Food",icon:"🍞",desc:"Fresh everyday loaf"},
+  {id:6,name:"Tea Leaves 250 g",price:150,category:"Food",icon:"🍵",desc:"For your tea break"},
+  {id:7,name:"Bottled Water 1 L",price:60,category:"Drinks",icon:"💧",desc:"Refreshing hydration"},
+  {id:8,name:"Soda 500 ml",price:80,category:"Drinks",icon:"🥤",desc:"Chilled refreshment"},
+  {id:9,name:"Laundry Soap",price:120,category:"Household",icon:"🧼",desc:"For laundry day"},
+  {id:10,name:"Dishwashing Liquid",price:150,category:"Household",icon:"🫧",desc:"For clean dishes"},
+  {id:11,name:"Toilet Tissue",price:80,category:"Household",icon:"🧻",desc:"Household basic"},
+  {id:12,name:"Bathing Soap",price:100,category:"Personal care",icon:"🧴",desc:"Everyday personal care"},
+  {id:13,name:"Toothpaste",price:140,category:"Personal care",icon:"🪥",desc:"Oral care essential"},
+  {id:14,name:"Potato Crisps",price:50,category:"Snacks",icon:"🍟",desc:"A little snack"},
+  {id:15,name:"Biscuits",price:40,category:"Snacks",icon:"🍪",desc:"Tea-time favourite"},
+  {id:16,name:"Sweets",price:10,category:"Snacks",icon:"🍬",desc:"Small sweet treat"}
+];
+
+let basket = {};
+const fmt = n => "KSh " + n.toLocaleString("en-KE");
+
+function renderProducts(){
+  const q=document.getElementById("search").value.toLowerCase().trim();
+  const cat=document.getElementById("category").value;
+  const filtered=products.filter(p=>(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q))&&(cat==="All"||p.category===cat));
+  document.getElementById("products").innerHTML=filtered.length?filtered.map(p=>`
+    <article class="card">
+      <div class="product-icon">${p.icon}</div>
+      <div class="tag">${p.category}</div>
+      <h3>${p.name}</h3><p class="desc">${p.desc}</p>
+      <div class="cardbottom"><span class="price">${fmt(p.price)}</span><button class="add" onclick="addToBasket(${p.id})">+ Add</button></div>
+    </article>`).join(""):`<div class="empty">No products found. Try another search.</div>`;
+}
+function addToBasket(id){basket[id]=(basket[id]||0)+1;renderBasket();}
+function changeQty(id,delta){basket[id]=(basket[id]||0)+delta;if(basket[id]<=0)delete basket[id];renderBasket();}
+function removeItem(id){delete basket[id];renderBasket();}
+function renderBasket(){
+  let count=0,total=0,rows=[];
+  products.forEach(p=>{const qty=basket[p.id]||0;if(qty){count+=qty;total+=qty*p.price;rows.push(`<div class="cartrow"><div><b>${p.name}</b><br><small>${fmt(p.price)} each</small></div><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><b>${qty}</b><button onclick="changeQty(${p.id},1)">+</button></div><button class="remove" onclick="removeItem(${p.id})">Remove</button></div>`);});
+  document.getElementById("cartItems").innerHTML=rows.length?rows.join(""):"Your basket is empty. Add products above to get started.";
+  document.getElementById("total").textContent=fmt(total);
+  document.getElementById("basketCount").textContent=count;
+}
+function sendWhatsApp(){
+  const phone="2547XXXXXXXX"; // Replace with SG SHOP WhatsApp number, e.g. 2547XXXXXXXX
+  const name=document.getElementById("customerName").value.trim();
+  const customerPhone=document.getElementById("customerPhone").value.trim();
+  const note=document.getElementById("customerNote").value.trim();
+  if(!Object.keys(basket).length){alert("Please add at least one product to your basket.");return;}
+  if(!name){alert("Please enter your name.");return;}
+  if(phone.includes("X")){alert("Shop owner: edit the WhatsApp number in the code first. Customer: please contact SG SHOP directly to place your order.");return;}
+  let lines=products.filter(p=>basket[p.id]).map(p=>`${p.name} x ${basket[p.id]} = ${fmt(p.price*basket[p.id])}`);
+  const total=products.reduce((sum,p)=>sum+(basket[p.id]||0)*p.price,0);
+  const msg=`Hello SG SHOP! I'd like to place an order:\n\n${lines.join("\n")}\n\nTotal: ${fmt(total)}\nName: ${name}\nPhone: ${customerPhone||"Not provided"}\nNotes: ${note||"None"}`;
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+document.getElementById("search").addEventListener("input",renderProducts);
+document.getElementById("category").addEventListener("change",renderProducts);
+renderProducts();renderBasket();
+</script>
+</body>
+</html>
